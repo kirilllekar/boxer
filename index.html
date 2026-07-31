@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Боксёр</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ГЛАВНОЕ МЕНЮ -->
+  <div id="menu-screen" class="screen active">
+    <div class="stars"></div>
+    <h1 class="title">БОКСЁР</h1>
+    <button class="btn play-btn">ИГРАТЬ</button>
+    <button class="btn controls-btn">УПРАВЛЕНИЕ</button>
+    <div class="record">🏆 Рекорд побед: <span id="record">0</span></div>
+  </div>
+
+  <!-- ИГРОВОЙ ЭКРАН -->
+  <div id="game-screen" class="screen">
+    <div class="game-info">
+      <div class="round-info" id="round-info">Раунд 1 / 0:0</div>
+    </div>
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+    <div class="controls">
+      <button class="ctrl-btn move-btn" data-action="left">◀</button>
+      <button class="ctrl-btn move-btn" data-action="right">▶</button>
+      <button class="ctrl-btn punch-btn" data-action="punch">👊</button>
+      <button class="ctrl-btn kick-btn" data-action="kick">🦵</button>
+      <button class="ctrl-btn block-btn" data-action="block">🛡️</button>
+      <button class="ctrl-btn super-btn" data-action="super">⚡</button>
+      <button class="ctrl-btn pause-btn" data-action="pause">⏸️</button>
+    </div>
+  </div>
+
+  <!-- КОНЕЦ РАУНДА -->
+  <div id="round-end-screen" class="screen">
+    <h2 class="round-result" id="round-result">Раунд окончен!</h2>
+    <div class="score-display" id="score-display">0 : 0</div>
+    <button class="btn next-btn">Следующий раунд</button>
+  </div>
+
+  <!-- КОНЕЦ МАТЧА -->
+  <div id="game-over-screen" class="screen">
+    <h2 class="game-result" id="game-result">ПОБЕДА!</h2>
+    <div class="final-score" id="final-score"></div>
+    <button class="btn restart-btn">ИГРАТЬ СНОВА</button>
+    <button class="btn quit-btn">В МЕНЮ</button>
+  </div>
+
+  <!-- ПАУЗА -->
+  <div id="pause-screen" class="screen">
+    <h2 class="pause-title">ПАУЗА</h2>
+    <button class="btn resume-btn">ПРОДОЛЖИТЬ</button>
+    <button class="btn quit-btn">В МЕНЮ</button>
+  </div>
+
+  <!-- УПРАВЛЕНИЕ -->
+  <div id="controls-screen" class="screen">
+    <h2 class="controls-title">УПРАВЛЕНИЕ</h2>
+    <div class="controls-list">
+      <p>◀ ▶ или <b>A / D</b> — движение</p>
+      <p><b>J</b> или 👊 — удар кулаком (10 HP)</p>
+      <p><b>K</b> или 🦵 — удар ногой (20 HP)</p>
+      <p><b>L</b> или 🛡️ — блок (удерживать, -70% урона)</p>
+      <p><b>;</b> или ⚡ — суперудар (40 HP, нужна полная шкала)</p>
+      <p><b>Esc</b> — пауза</p>
+      <p>💥 3 попадания подряд = <b>COMBO x2</b></p>
+    </div>
+    <button class="btn back-btn">НАЗАД</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
